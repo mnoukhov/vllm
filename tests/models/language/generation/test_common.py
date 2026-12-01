@@ -302,7 +302,11 @@ def test_olmicro_gdn_matches_transformers(hf_runner, vllm_runner, gpu_memory_cle
     with hf_runner(
         model, revision=revision, dtype="bfloat16", trust_remote_code=True
     ) as hf_model:
-        expected = hf_model.generate_greedy_logprobs_limit(prompts, 8, 5)
+        # Recompute the reference prefix to sidestep cache API drift in the
+        # released Transformers implementation. vLLM still exercises cached decode.
+        expected = hf_model.generate_greedy_logprobs_limit(
+            prompts, 8, 5, use_cache=False
+        )
 
     with vllm_runner(
         model,
