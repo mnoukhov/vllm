@@ -289,3 +289,35 @@ def test_models(
         # the memory might not be deallocated completely
         # before running the next test case
         torch.accelerator.synchronize()
+
+
+@pytest.mark.core_model
+def test_olmicro_gdn_matches_transformers(hf_runner, vllm_runner, gpu_memory_cleared):
+    model = "allenai/olmicro-275m-base"
+    revision = "04437a6ce781aa9fbd3063f74d372cf7e1999c06"
+    prompts = [
+        "The quick brown fox jumps over the lazy",
+        "The capital of France is Paris. The capital of Germany is",
+    ]
+    with hf_runner(
+        model, revision=revision, dtype="bfloat16", trust_remote_code=True
+    ) as hf_model:
+        expected = hf_model.generate_greedy_logprobs_limit(prompts, 8, 5)
+
+    with vllm_runner(
+        model,
+        revision=revision,
+        dtype="bfloat16",
+        enable_chunked_prefill=True,
+        max_num_seqs=4,
+    ) as vllm_model:
+        actual = vllm_model.generate_greedy_logprobs(prompts, 8, 5)
+        cache_config = vllm_model.llm.llm_engine.vllm_config.cache_config
+        assert cache_config.mamba_ssm_cache_dtype == "float32"
+
+    check_logprobs_close(
+        outputs_0_lst=expected,
+        outputs_1_lst=actual,
+        name_0="hf",
+        name_1="vllm",
+    )

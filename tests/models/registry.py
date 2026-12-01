@@ -488,6 +488,7 @@ _TEXT_GENERATION_EXAMPLE_MODELS = {
         "Nanbeige/Nanbeige4.2-3B",
         trust_remote_code=True,
     ),
+    "OlmicroForCausalLM": _HfExamplesInfo("allenai/olmicro-275m-base"),
     "OlmoForCausalLM": _HfExamplesInfo("allenai/OLMo-1B-hf"),
     "Olmo2ForCausalLM": _HfExamplesInfo("allenai/OLMo-2-0425-1B"),
     "Olmo3ForCausalLM": _HfExamplesInfo("allenai/Olmo-3-7B-Instruct"),
