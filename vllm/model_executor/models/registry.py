@@ -192,6 +192,7 @@ _TEXT_GENERATION_MODELS = {
         "NemotronLabsDiffusionForBlockDiffusion",
     ),
     "MuseGlimmerForCausalLM": ("muse_glimmer", "MuseGlimmerForCausalLM"),
+    "OlmicroForCausalLM": ("olmicro", "OlmicroForCausalLM"),
     "OlmoHybridForCausalLM": ("olmo_hybrid", "OlmoHybridForCausalLM"),
     "OPTForCausalLM": ("opt", "OPTForCausalLM"),
     "OrionForCausalLM": ("orion", "OrionForCausalLM"),
